@@ -47,6 +47,7 @@ def render_equirect_from_points(points: np.ndarray, colors: np.ndarray,
     x, y, z = p[:, 0], p[:, 1], p[:, 2]
     lon = np.arctan2(x, z)
     lat = np.arcsin(np.clip(y / r, -1.0, 1.0))
+    lat = -lat
     px = np.mod(((lon + np.pi) / (2 * np.pi) * width).astype(np.int32), width)
     py = np.clip(((np.pi / 2 - lat) / np.pi * height).astype(np.int32), 0, height - 1)
 
@@ -93,6 +94,10 @@ def main(args):
 
     # 2. put an omni camera in the scene center (centroid of the points).
     camera_pos = points.mean(axis=0)
+    # camera_pos = np.array([2.90, 1.19158, 0.950])  # Replace with actual camera position if needed
+    # camera_pos = np.array([-2.35, -1.75, 0.33])  # Replace with actual camera position if needed
+    # breakpoint()
+    camera_pos[2] = 0.45
 
     # 3 + 4. render the scene from the omni camera → equirectangular image.
     equirect_rgb = render_equirect_from_points(
