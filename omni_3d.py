@@ -47,9 +47,9 @@ def render_equirect_from_points(points: np.ndarray, colors: np.ndarray,
     x, y, z = p[:, 0], p[:, 1], p[:, 2]
     lon = np.arctan2(x, z)
     lat = np.arcsin(np.clip(y / r, -1.0, 1.0))
-    lat = -lat
+
     px = np.mod(((lon + np.pi) / (2 * np.pi) * width).astype(np.int32), width)
-    py = np.clip(((np.pi / 2 - lat) / np.pi * height).astype(np.int32), 0, height - 1)
+    py = np.clip(((lat + np.pi / 2) / np.pi * height).astype(np.int32), 0, height - 1)
 
     # back-to-front so closer points overwrite farther ones (painter's algorithm)
     order = np.argsort(-r)
