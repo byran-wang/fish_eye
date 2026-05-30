@@ -68,14 +68,14 @@ def equirect_to_cubemap(equirect_bgr: np.ndarray, face_size: int) -> dict[str, n
 
 
 def view_rotation(yaw_deg: float, pitch_deg: float, roll_deg: float = 0.0) -> np.ndarray:
-    """Camera-to-world rotation. World: x right, y up, z forward.
+    """Camera-to-world rotation. World: x right, y down, z forward.
     yaw=0, pitch=0 looks along +z; +yaw turns right, +pitch tilts up, +roll rolls right."""
     y, p, r = np.deg2rad([yaw_deg, pitch_deg, roll_deg])
     cy, sy = np.cos(y), np.sin(y)
     cp, sp = np.cos(p), np.sin(p)
     cr, sr = np.cos(r), np.sin(r)
     Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]])
-    Rx = np.array([[1, 0, 0], [0, cp, sp], [0, -sp, cp]])
+    Rx = np.array([[1, 0, 0], [0, cp, -sp], [0, +sp, cp]])
     Rz = np.array([[cr, -sr, 0], [sr, cr, 0], [0, 0, 1]])
     return Ry @ Rx @ Rz
 
